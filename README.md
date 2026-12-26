@@ -1,13 +1,38 @@
 # Pendekar Senja — Android
 
-Repository ini digunakan untuk membangun game **Pendekar Senja** menjadi APK Android.
+Game bela diri arena yang diadaptasi dari Java desktop menjadi aplikasi Android native dengan Java dan Android Canvas.
 
-Pada commit bootstrap, source project dikirim sebagai arsip terkompresi `project-source.zip.b64`. Workflow GitHub Actions akan mengekstrak seluruh source ke root repository, meng-commit struktur project Android, lalu membangun APK debug.
+## Fitur
+- Arena pseudo-3D dengan perspektif, ubin, pilar, dan suasana senja.
+- Tiga gelombang musuh, termasuk Guru Besar pada gelombang terakhir.
+- Serangan cepat/berat, hindaran, tangkisan, lompat, tunduk, dan finisher.
+- Nyawa, fokus, kombo, stagger, dan perilaku serang musuh.
+- Kontrol multi-touch: joystick kiri serta tombol aksi di kanan.
+- Landscape layar penuh; minimum Android 6.0 (API 23).
 
-## Build APK
-1. Buka tab **Actions**.
-2. Pilih workflow **Build Pendekar Senja APK**.
-3. Tunggu job selesai.
-4. Unduh artifact **PendekarSenja-debug-apk** dari halaman run.
+## Kontrol
+| Tombol | Fungsi |
+|---|---|
+| Joystick kiri | Bergerak |
+| PUKUL | Serangan cepat |
+| BERAT | Serangan kuat |
+| HINDAR | Menghindari serangan |
+| TANGKIS | Menahan serangan |
+| LOMPAT / TUNDUK | Menghindari serangan tertentu |
+| FINISH | Takedown saat musuh runtuh atau fokus penuh |
+| ULANG | Mulai ulang |
 
-Source Android menggunakan Java, Android Canvas, dan kontrol layar sentuh dalam orientasi landscape.
+## Membuat APK
+Workflow GitHub Actions **Build Pendekar Senja APK** otomatis berjalan saat ada push ke `main`. Workflow juga dapat dijalankan dari tab **Actions** melalui **Run workflow**.
+
+Setelah workflow sukses:
+1. Buka run terbaru di tab **Actions**.
+2. Unduh artifact **PendekarSenja-debug-apk**.
+3. Ekstrak ZIP artifact dan pasang `app-debug.apk di perangkat Android.
+
+## Build settings
+- JDK 17, Gradle 8.9, Android Gradle Plugin 8.7.3.
+- Compile SDK 35, target SDK 35, min SDK 23.
+- Package: `com.noval.pendekarsenja`.
+
+Source Java desktop awal disimpan di `reference/PendekarSenjaDesktop.java`.
